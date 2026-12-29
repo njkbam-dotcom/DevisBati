@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#1B5E20" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="DevisBati MG" />
+<title>DevisBati MG — Devis Construction Madagascar</title>
+<style>
+  :root {
+    --bg: #F1F5F3;
+    --surface: #FFFFFF;
+    --surface-2: #F4F7F5;
+    --text: #0F172A;
+    --muted: #475569;
+    --primary: #15803D;
+    --primary-light: #DCFCE7;
+    --add-bg: #F0FDF4;
+    --add-border: #16A34A;
+    --card-border: #D5E0DA;
+    --sub-border: #E2E8F0;
+    --input-bg: #F8FAFC;
+    --input-border: #CBD5E1;
+    --res-label: #166534;
+    --res-value: #052E16;
+    --accent: #e65100;
+    --danger: #DC2626;
+    --border: #D5E0DA;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #101410;
+    --surface: #1a201a;
+    --surface-2: #242c24;
+    --text: #edf2ec;
+    --muted: #9aa898;
+    --primary: #22c55e;
+    --primary-light: #1e3320;
+    --add-bg: #162619;
+    --add-border: #22c55e;
+    --card-border: #2e382e;
+    --sub-border: #334135;
+    --input-bg: #131813;
+    --input-border: #3b4a3c;
+    --res-label: #86efac;
+    --res-value: #f0fdf4;
+    --accent: #ff9800;
+    --danger: #f87171;
+    --border: #2e382e;
+    --shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #d8ddd7;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  [data-theme="dark"] body { background: #070907; }
+  .app-shell {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 28px rgba(0,0,0,0.18);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--primary);
+    display: flex;
+    flex-direction: column;
+  }
+  .brand small {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .icon-btn {
+    border: 1px solid var(--card-border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .project-bar {
+    background: var(--surface);
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .project-bar select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 12px;
+  }
+  .tabs-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 8px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs-strip {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 2px;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs-strip.dragging { cursor: grabbing; scroll-behavior: auto; }
+  .tabs-strip::-webkit-scrollbar { display: none; }
+  .scroll-btn {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .scroll-btn:disabled { opacity: 0.35; cursor: default; }
+  .chip {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+  [data-theme="dark"] .chip.active { color: #052E16; }
+  main {
+    flex: 1;
+    padding: 12px 12px 84px;
+    overflow-y: auto;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card h3 {
+    margin: 10px 0 6px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hint { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+  input, select {
+    width: 100%;
+    padding: 8px 9px;
+    border-radius: 9px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 13px;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary); }
+  .row-item {
+    background: var(--surface-2);
+    border: 1px solid var(--sub-border);
+    border-radius: 10px;
+    padding: 8px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--primary);
+  }
+  .btn-del {
+    border: none;
+    background: transparent;
+    color: var(--danger);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .btn-add {
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px dashed var(--add-border);
+    background: var(--add-bg);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .res-box {
+    background: var(--primary-light);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .res-box .k { font-size: 10px; color: var(--res-label); font-weight: 700; }
+  .res-box .v { font-size: 14px; font-weight: 800; color: var(--res-value); margin-top: 2px; }
+  .total-banner {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+  [data-theme="dark"] .total-banner { color: #0d180e; }
+  .total-banner .lbl { font-size: 11px; opacity: 0.9; font-weight: 600; }
+  .total-banner .val { font-size: 18px; font-weight: 900; }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 0 8px;
+    z-index: 30;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+  .nav-btn.active { color: var(--primary); }
+  .nav-btn span.ico { font-size: 17px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-size: 11px; color: var(--muted); }
+  td.num, th.num { text-align: right; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--primary);
+  }
+  .toast {
+    position: fixed;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--surface);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 60;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+  @media print {
+    .bottom-nav, .tabs-strip, .project-bar, .header-actions, .btn-add, .btn-primary, .btn-del, .toast { display: none !important; }
+    body { background: #fff; }
+    .app-shell { max-width: 100%; box-shadow: none; }
+    main { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <div class="brand">
+      DevisBati MG
+      <small>Standard Madagascar • Ariary (Ar)</small>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnMargin" title="Marge de pertes">+10%</button>
+      <button class="icon-btn" id="btnTheme" title="Thème">🌙</button>
+    </div>
+  </header>
+
+  <div class="project-bar">
+    <select id="projectSelect" aria-label="Projet ou zone"></select>
+    <button class="icon-btn" id="btnNewProj" type="button">+ Projet</button>
+    <button class="icon-btn" id="btnDelProj" type="button" title="Supprimer">🗑</button>
+  </div>
+
+  <div class="tabs-wrap" id="calcTabsWrap">
+    <button class="scroll-btn" id="scrollTabsLeft" type="button" aria-label="Catégories précédentes">‹</button>
+    <div class="tabs-strip" id="calcTabs"></div>
+    <button class="scroll-btn" id="scrollTabsRight" type="button" aria-label="Catégories suivantes">›</button>
+  </div>
+
+  <main id="appMain"></main>
+  <div class="toast" id="toast"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="calc"><span class="ico">🧮</span><span>Devis</span></button>
+    <button class="nav-btn" data-view="recap"><span class="ico">📋</span><span>Récap</span></button>
+    <button class="nav-btn" data-view="prices"><span class="ico">🏷️</span><span>Prix</span></button>
+    <button class="nav-btn" data-view="settings"><span class="ico">⚙️</span><span>Réglages</span></button>
+  </nav>
+</div>
+
+<script>
+const DEFAULT_PRICES = {
+  ciment: 38000,
+  sable: 65000,
+  gravillon: 95000,
+  fer_kg: 7200,
+  fil_recuit: 14000,
+  brique: 350,
+  parpaing15: 2500,
+  parpaing20: 3200,
+  moellon: 95000,
+  carreau_30: 28000,
+  carreau_40: 34000,
+  carreau_60: 52000,
+  carreau_80: 68000,
+  carreau_60x120: 85000,
+  colle_sac: 26000,
+  tole_ond: 42000,
+  tole_bac: 68000,
+  faitiere: 24000,
+  pointe_kg: 12000,
+  chevron: 28000,
+  peinture_l: 18000
+};
+
+const PRICE_LABELS = {
+  ciment: "Ciment (sac 50 kg)",
+  sable: "Sable (m³)",
+  gravillon: "Gravillon (m³)",
+  fer_kg: "Fer à béton (kg)",
+  fil_recuit: "Fil recuit (kg)",
+  brique: "Brique terre cuite (u)",
+  parpaing15: "Parpaing 15 (u)",
+  parpaing20: "Parpaing 20 (u)",
+  moellon: "Moellon (m³)",
+  carreau_30: "Carreau 30×30 (m²)",
+  carreau_40: "Carreau 40×40 (m²)",
+  carreau_60: "Carreau 60×60 (m²)",
+  carreau_80: "Carreau 80×80 (m²)",
+  carreau_60x120: "Carreau 60×120 (m²)",
+  colle_sac: "Colle carrelage 25 kg (sac)",
+  tole_ond: "Tôle ondulée (feuille)",
+  tole_bac: "Tôle bac alu (feuille)",
+  faitiere: "Faîtière (u)",
+  pointe_kg: "Pointes/Vis toiture (kg)",
+  chevron: "Bois / Chevron 4m (u)",
+  peinture_l: "Peinture (litre)"
+};
+
+const TABS = [
+  { id: "dallage", label: "Dallage" },
+  { id: "carrelage", label: "Carrelage" },
+  { id: "enduit", label: "Enduit / Lalotra" },
+  { id: "maconnerie", label: "Maçonnerie" },
+  { id: "beton_arme", label: "Béton armé" },
+  { id: "toiture", label: "Toiture" },
+  { id: "peinture", label: "Peinture" }
+];
+
+function newProjectData(name = "Maison RDC") {
+  return {
+    name,
+    dallage: {
+      dosage: 300, epaisseur: 10,
+      zones: [{ l: 6, w: 4 }, { l: 0, w: 0 }]
+    },
+    carrelage: {
+      format: "60x60", chapeCm: 4, cassePct: 10,
+      zones: [{ l: 6, w: 4 }, { l: 0, w: 0 }]
+    },
+    enduit: {
+      type: "mur", epaisseur: 1.5, dosage: 350,
+      murs: [{ l: 6, h: 3 }],
+      deductions: [{ label: "Porte", l: 0.9, h: 2.1 }, { label: "Fenêtre", l: 1.2, h: 1.2 }]
+    },
+    maconnerie: {
+      type: "parpaing15",
+      murs: [{ l: 6, h: 3 }],
+      deductions: [{ label: "Porte", l: 0.9, h: 2.1 }],
+      nbPoteaux: 2, largeurPoteauCm: 15
+    },
+    beton_arme: {
+      dosage: 350, ratioAcier: 85,
+      elements: [{ label: "Poteaux", qte: 4, l: 0.2, w: 0.2, h: 3 }]
+    },
+    toiture: {
+      type: "tole_bac", penteDeg: 25, debord: 0.5,
+      pans: [{ l: 8, w: 5 }]
+    },
+    peinture: {
+      couches: 2, rendement: 9,
+      murs: [{ l: 6, h: 3 }],
+      deductions: [{ label: "Porte", l: 0.9, h: 2.1 }]
+    }
+  };
+}
+
+let memoryFallback = null;
+let state = {
+  view: "calc",
+  tab: "dallage",
+  theme: "light",
+  settings: { sacKg: 50, marginPct: 10, moPct: 25 },
+  prices: { ...DEFAULT_PRICES },
+  activeProjectIdx: 0,
+  projects: [newProjectData("Maison RDC")]
+};
+
+try {
+  const saved = localStorage.getItem("devisbati_mg_v2");
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    state = { ...state, ...parsed, prices: { ...DEFAULT_PRICES, ...(parsed.prices || {}) } };
+  }
+} catch (e) {}
+
+function save() {
+  const raw = JSON.stringify(state);
+  memoryFallback = raw;
+  try { localStorage.setItem("devisbati_mg_v2", raw); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function evalNum(val) {
+  if (typeof val === "number") return isFinite(val) ? val : 0;
+  let s = String(val || "").trim().replace(",", ".");
+  if (s.startsWith("=")) s = s.slice(1);
+  if (!/^[0-9+\-*/().\s]+$/.test(s)) return parseFloat(s) || 0;
+  try {
+    const res = Function('"use strict";return (' + s + ')')();
+    return isFinite(res) ? res : 0;
+  } catch (e) { return 0; }
+}
+
+const fmtAr = n => Math.round(n || 0).toLocaleString("fr-FR") + " Ar";
+const fmt = (n, d = 2) => (Number(n) || 0).toLocaleString("fr-FR", { maximumFractionDigits: d });
+const cur = () => state.projects[state.activeProjectIdx];
+const mFactor = () => 1 + (state.settings.marginPct || 0) / 100;
+
+function calcDallage(d) {
+  const surf = d.zones.reduce((a, z) => a + Math.max(0, evalNum(z.l) * evalNum(z.w)), 0);
+  const vol = surf * (evalNum(d.epaisseur) / 100) * mFactor();
+  const sacs = Math.ceil((vol * evalNum(d.dosage)) / state.settings.sacKg);
+  const sable = vol * 0.45;
+  const gravillon = vol * 0.85;
+  const eau = vol * 180;
+  const cost = sacs * state.prices.ciment + sable * state.prices.sable + gravillon * state.prices.gravillon;
+  return { surf, vol, sacs, sable, gravillon, eau, cost };
+}
+
+function calcCarrelage(c) {
+  const surf = c.zones.reduce((a, z) => a + Math.max(0, evalNum(z.l) * evalNum(z.w)), 0);
+  const surfCasse = surf * (1 + evalNum(c.cassePct) / 100);
+  const mapFormat = {
+    "30x30": { a: 0.09, p: state.prices.carreau_30 },
+    "40x40": { a: 0.16, p: state.prices.carreau_40 },
+    "60x60": { a: 0.36, p: state.prices.carreau_60 },
+    "80x80": { a: 0.64, p: state.prices.carreau_80 },
+    "60x120": { a: 0.72, p: state.prices.carreau_60x120 }
+  };
+  const info = mapFormat[c.format] || mapFormat["60x60"];
+  const nbCarreaux = Math.ceil(surfCasse / info.a);
+  const volChape = surf * (evalNum(c.chapeCm) / 100) * mFactor();
+  const sacs = Math.ceil((volChape * 300) / state.settings.sacKg);
+  const sable = volChape * 1.05;
+  const colle = Math.ceil((surf / 4.5) * mFactor());
+  const cost = surfCasse * info.p + sacs * state.prices.ciment + sable * state.prices.sable + colle * state.prices.colle_sac;
+  return { surf, surfCasse, nbCarreaux, sacs, sable, colle, cost };
+}
+
+function calcEnduit(e) {
+  const surfBrute = e.murs.reduce((a, m) => a + Math.max(0, evalNum(m.l) * evalNum(m.h)), 0);
+  const surfDed = e.deductions.reduce((a, x) => a + Math.max(0, evalNum(x.l) * evalNum(x.h)), 0);
+  const surfNet = Math.max(0, surfBrute - surfDed);
+  const vol = surfNet * (evalNum(e.epaisseur) / 100) * mFactor();
+  const sacs = Math.ceil((vol * evalNum(e.dosage)) / state.settings.sacKg);
+  const sable = vol * 1.1;
+  const cost = sacs * state.prices.ciment + sable * state.prices.sable;
+  return { surfBrute, surfDed, surfNet, vol, sacs, sable, cost };
+}
+
+function calcMaconnerie(m) {
+  const surfBrute = m.murs.reduce((a, r) => a + Math.max(0, evalNum(r.l) * evalNum(r.h)), 0);
+  const surfDed = m.deductions.reduce((a, x) => a + Math.max(0, evalNum(x.l) * evalNum(x.h)), 0);
+  const avgH = m.murs.length ? m.murs.reduce((a, r) => a + evalNum(r.h), 0) / m.murs.length : 0;
+  const surfPoteaux = evalNum(m.nbPoteaux) * (evalNum(m.largeurPoteauCm) / 100) * avgH;
+  const surfNet = Math.max(0, surfBrute - surfDed - surfPoteaux);
+  let unites = 0, unitPrice = state.prices.parpaing15, sacs = 0, sable = 0;
+  if (m.type === "brique") {
+    unites = Math.ceil(surfNet * 60 * mFactor());
+    unitPrice = state.prices.brique;
+    sacs = Math.ceil((surfNet * 0.35) * mFactor());
+    sable = surfNet * 0.05 * mFactor();
+  } else if (m.type === "parpaing15" || m.type === "parpaing20") {
+    unites = Math.ceil(surfNet * 12.5 * mFactor());
+    unitPrice = m.type === "parpaing15" ? state.prices.parpaing15 : state.prices.parpaing20;
+    sacs = Math.ceil((surfNet * 0.22) * mFactor());
+    sable = surfNet * 0.03 * mFactor();
+  } else {
+    unites = +(surfNet * 0.4 * mFactor()).toFixed(2);
+    unitPrice = state.prices.moellon;
+    sacs = Math.ceil((surfNet * 0.45) * mFactor());
+    sable = surfNet * 0.07 * mFactor();
+  }
+  const cost = unites * unitPrice + sacs * state.prices.ciment + sable * state.prices.sable;
+  return { surfBrute, surfDed, surfPoteaux, surfNet, unites, sacs, sable, cost };
+}
+
+function calcBetonArme(b) {
+  const vol = b.elements.reduce((a, el) => a + Math.max(0, evalNum(el.qte) * evalNum(el.l) * evalNum(el.w) * evalNum(el.h)), 0) * mFactor();
+  const sacs = Math.ceil((vol * evalNum(b.dosage)) / state.settings.sacKg);
+  const sable = vol * 0.45;
+  const gravillon = vol * 0.85;
+  const ferKg = vol * evalNum(b.ratioAcier);
+  const barres12m = Math.ceil(ferKg / 7.4);
+  const filKg = +(ferKg * 0.015).toFixed(2);
+  const cost = sacs * state.prices.ciment + sable * state.prices.sable + gravillon * state.prices.gravillon + ferKg * state.prices.fer_kg + filKg * state.prices.fil_recuit;
+  return { vol, sacs, sable, gravillon, ferKg, barres12m, filKg, cost };
+}
+
+function calcToiture(t) {
+  const rad = (evalNum(t.penteDeg) * Math.PI) / 180;
+  const coeffPente = 1 / Math.max(0.5, Math.cos(rad));
+  const deb = evalNum(t.debord);
+  const surf = t.pans.reduce((a, p) => {
+    const L = evalNum(p.l) + 2 * deb;
+    const W = (evalNum(p.w) + deb) * coeffPente;
+    return a + Math.max(0, L * W);
+  }, 0);
+  const surfCov = t.type === "tole_bac" ? 1.7 : 1.5;
+  const toles = Math.ceil((surf / surfCov) * mFactor());
+  const faitieres = Math.ceil(t.pans.reduce((a, p) => a + evalNum(p.l), 0) / 1.8);
+  const pointesKg = +(toles * 0.18).toFixed(1);
+  const chevrons = Math.ceil((surf / 1.6) * mFactor());
+  const pTole = t.type === "tole_bac" ? state.prices.tole_bac : state.prices.tole_ond;
+  const cost = toles * pTole + faitieres * state.prices.faitiere + pointesKg * state.prices.pointe_kg + chevrons * state.prices.chevron;
+  return { surf, toles, faitieres, pointesKg, chevrons, cost };
+}
+
+function calcPeinture(p) {
+  const surfBrute = p.murs.reduce((a, m) => a + Math.max(0, evalNum(m.l) * evalNum(m.h)), 0);
+  const surfDed = p.deductions.reduce((a, x) => a + Math.max(0, evalNum(x.l) * evalNum(x.h)), 0);
+  const surfNet = Math.max(0, surfBrute - surfDed);
+  const litres = ((surfNet * evalNum(p.couches)) / Math.max(1, evalNum(p.rendement))) * mFactor();
+  const seaux10 = Math.ceil(litres / 10);
+  const cost = litres * state.prices.peinture_l;
+  return { surfBrute, surfDed, surfNet, litres, seaux10, cost };
+}
+
+let tabsDragInit = false;
+
+function updateTabScrollButtons(strip) {
+  const leftBtn = document.getElementById("scrollTabsLeft");
+  const rightBtn = document.getElementById("scrollTabsRight");
+  if (!leftBtn || !rightBtn || !strip) return;
+  leftBtn.disabled = strip.scrollLeft <= 2;
+  rightBtn.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+}
+
+function initTabsDrag(strip) {
+  if (tabsDragInit || !strip) return;
+  tabsDragInit = true;
+  let isDown = false, startX = 0, startScroll = 0, moved = false;
+
+  strip.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    isDown = true;
+    moved = false;
+    startX = e.pageX - strip.offsetLeft;
+    startScroll = strip.scrollLeft;
+    strip.classList.add("dragging");
+  });
+  window.addEventListener("mouseup", () => {
+    if (!isDown) return;
+    isDown = false;
+    strip.classList.remove("dragging");
+    if (moved) {
+      strip.dataset.suppressClick = "1";
+      setTimeout(() => { delete strip.dataset.suppressClick; }, 60);
+    }
+  });
+  strip.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - strip.offsetLeft;
+    if (Math.abs(x - startX) > 4) moved = true;
+    strip.scrollLeft = startScroll - (x - startX) * 1.3;
+    updateTabScrollButtons(strip);
+  });
+  strip.addEventListener("scroll", () => updateTabScrollButtons(strip), { passive: true });
+  window.addEventListener("resize", () => updateTabScrollButtons(strip));
+
+  document.getElementById("scrollTabsLeft").onclick = () => {
+    strip.scrollBy({ left: -180, behavior: "smooth" });
+  };
+  document.getElementById("scrollTabsRight").onclick = () => {
+    strip.scrollBy({ left: 180, behavior: "smooth" });
+  };
+}
+
+function renderTabs() {
+  const wrap = document.getElementById("calcTabsWrap");
+  const strip = document.getElementById("calcTabs");
+  wrap.classList.toggle("hidden", state.view !== "calc");
+  strip.innerHTML = TABS.map(t => `<button class="chip ${state.tab === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}</button>`).join("");
+  strip.querySelectorAll(".chip").forEach(btn => {
+    btn.onclick = () => {
+      if (strip.dataset.suppressClick) return;
+      state.tab = btn.dataset.tab;
+      render();
+      const active = strip.querySelector(".chip.active");
+      if (active) active.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    };
+  });
+  initTabsDrag(strip);
+  requestAnimationFrame(() => updateTabScrollButtons(strip));
+}
+
+function renderProjects() {
+  const sel = document.getElementById("projectSelect");
+  sel.innerHTML = state.projects.map((p, i) => `<option value="${i}" ${i === state.activeProjectIdx ? "selected" : ""}>${p.name}</option>`).join("");
+  sel.onchange = () => { state.activeProjectIdx = parseInt(sel.value, 10); save(); render(); };
+}
+
+function bindZoneInputs(container) {
+  container.querySelectorAll("[data-path]").forEach(el => {
+    el.addEventListener("change", () => {
+      const parts = el.dataset.path.split(".");
+      let obj = cur();
+      for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
+      obj[parts[parts.length - 1]] = el.type === "checkbox" ? el.checked : el.value;
+      save();
+      render();
+    });
+  });
+  container.querySelectorAll("[data-add]").forEach(btn => {
+    btn.onclick = () => {
+      const [sec, key] = btn.dataset.add.split(".");
+      if (key === "zones") cur()[sec].zones.push({ l: 3, w: 3 });
+      if (key === "murs") cur()[sec].murs.push({ l: 4, h: 3 });
+      if (key === "deductions") cur()[sec].deductions.push({ label: "Fenêtre", l: 1.2, h: 1.2 });
+      if (key === "elements") cur()[sec].elements.push({ label: "Poutre", qte: 1, l: 4, w: 0.2, h: 0.3 });
+      if (key === "pans") cur()[sec].pans.push({ l: 5, w: 4 });
+      save(); render();
+    };
+  });
+  container.querySelectorAll("[data-del]").forEach(btn => {
+    btn.onclick = () => {
+      const [sec, key, idx] = btn.dataset.del.split(".");
+      cur()[sec][key].splice(parseInt(idx, 10), 1);
+      save(); render();
+    };
+  });
+}
+
+function renderCalc(main) {
+  const p = cur();
+  if (state.tab === "dallage") {
+    const r = calcDallage(p.dallage);
+    main.innerHTML = `
+      <div class="card">
+        <h2>Dallage (sol / terre-plein) <span class="badge">Béton au sol</span></h2>
+        <div class="hint">Pour une pièce en <b>L</b>, découpez-la en 2 rectangles. Astuce : <code>=4+1.5</code>.</div>
+        <div class="grid-2">
+          <div><label>Épaisseur (cm)</label><input data-path="dallage.epaisseur" value="${p.dallage.epaisseur}"></div>
+          <div><label>Dosage (kg/m³)</label><select data-path="dallage.dosage">
+            <option value="250" ${p.dallage.dosage==250?"selected":""}>250 kg/m³</option>
+            <option value="300" ${p.dallage.dosage==300?"selected":""}>300 kg/m³</option>
+            <option value="350" ${p.dallage.dosage==350?"selected":""}>350 kg/m³</option>
+          </select></div>
+        </div>
+        <h3>Zones / Rectangles (forme en L)</h3>
+        ${p.dallage.zones.map((z,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>Zone ${i+1}</span><button class="btn-del" data-del="dallage.zones.${i}">×</button></div>
+            <div class="grid-2">
+              <div><label>Longueur (m)</label><input data-path="dallage.zones.${i}.l" value="${z.l}"></div>
+              <div><label>Largeur (m)</label><input data-path="dallage.zones.${i}.w" value="${z.w}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="dallage.zones">+ Ajouter une zone</button>
+        <div class="res-grid">
+          <div class="res-box"><div class="k">Surface totale</div><div class="v">${fmt(r.surf)} m²</div></div>
+          <div class="res-box"><div class="k">Volume (+${state.settings.marginPct}%)</div><div class="v">${fmt(r.vol)} m³</div></div>
+          <div class="res-box"><div class="k">Ciment (${state.settings.sacKg} kg)</div><div class="v">${r.sacs} sacs</div></div>
+          <div class="res-box"><div class="k">Sable / Gravillon</div><div class="v">${fmt(r.sable)} / ${fmt(r.gravillon)} m³</div></div>
+        </div>
+        <div class="total-banner"><span class="lbl">Coût estimé Dallage</span><span class="val">${fmtAr(r.cost)}</span></div>
+      </div>`;
+  } else if (state.tab === "carrelage") {
+    const r = calcCarrelage(p.carrelage);
+    main.innerHTML = `
+      <div class="card">
+        <h2>Carrelage (pose + chape)</h2>
+        <div class="grid-3">
+          <div><label>Format</label><select data-path="carrelage.format">
+            ${["30x30","40x40","60x60","80x80","60x120"].map(f=>`<option value="${f}" ${p.carrelage.format===f?"selected":""}>${f} cm</option>`).join("")}
+          </select></div>
+          <div><label>Chape (cm)</label><input data-path="carrelage.chapeCm" value="${p.carrelage.chapeCm}"></div>
+          <div><label>Casse (%)</label><input data-path="carrelage.cassePct" value="${p.carrelage.cassePct}"></div>
+        </div>
+        <h3>Zones / Pièces (forme en L)</h3>
+        ${p.carrelage.zones.map((z,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>Zone ${i+1}</span><button class="btn-del" data-del="carrelage.zones.${i}">×</button></div>
+            <div class="grid-2">
+              <div><label>Longueur (m)</label><input data-path="carrelage.zones.${i}.l" value="${z.l}"></div>
+              <div><label>Largeur (m)</label><input data-path="carrelage.zones.${i}.w" value="${z.w}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="carrelage.zones">+ Ajouter une zone</button>
+        <div class="res-grid">
+          <div class="res-box"><div class="k">Surface nette / casse</div><div class="v">${fmt(r.surf)} / ${fmt(r.surfCasse)} m²</div></div>
+          <div class="res-box"><div class="k">Carreaux (${p.carrelage.format})</div><div class="v">${r.nbCarreaux} unités</div></div>
+          <div class="res-box"><div class="k">Ciment chape</div><div class="v">${r.sacs} sacs</div></div>
+          <div class="res-box"><div class="k">Sable / Colle 25 kg</div><div class="v">${fmt(r.sable)} m³ / ${r.colle} sacs</div></div>
+        </div>
+        <div class="total-banner"><span class="lbl">Coût estimé Carrelage</span><span class="val">${fmtAr(r.cost)}</span></div>
+      </div>`;
+  } else if (state.tab === "enduit") {
+    const r = calcEnduit(p.enduit);
+    main.innerHTML = `
+      <div class="card">
+        <h2>Enduit / Lalotra</h2>
+        <div class="grid-3">
+          <div><label>Type</label><select data-path="enduit.type">
+            <option value="mur" ${p.enduit.type==="mur"?"selected":""}>Mur</option>
+            <option value="lalotra" ${p.enduit.type==="lalotra"?"selected":""}>Lalotra</option>
+            <option value="plafond" ${p.enduit.type==="plafond"?"selected":""}>Plafond</option>
+          </select></div>
+          <div><label>Épaisseur (cm)</label><input data-path="enduit.epaisseur" value="${p.enduit.epaisseur}"></div>
+          <div><label>Dosage</label><input data-path="enduit.dosage" value="${p.enduit.dosage}"></div>
+        </div>
+        <h3>Murs à enduire (L × H)</h3>
+        ${p.enduit.murs.map((m,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>Mur ${i+1}</span><button class="btn-del" data-del="enduit.murs.${i}">×</button></div>
+            <div class="grid-2">
+              <div><label>Largeur (m)</label><input data-path="enduit.murs.${i}.l" value="${m.l}"></div>
+              <div><label>Hauteur (m)</label><input data-path="enduit.murs.${i}.h" value="${m.h}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="enduit.murs">+ Ajouter un mur</button>
+        <h3>À déduire (portes, fenêtres)</h3>
+        ${p.enduit.deductions.map((d,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>${d.label} ${i+1}</span><button class="btn-del" data-del="enduit.deductions.${i}">×</button></div>
+            <div class="grid-3">
+              <div><label>Nom</label><input data-path="enduit.deductions.${i}.label" value="${d.label}"></div>
+              <div><label>Largeur (m)</label><input data-path="enduit.deductions.${i}.l" value="${d.l}"></div>
+              <div><label>Hauteur (m)</label><input data-path="enduit.deductions.${i}.h" value="${d.h}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="enduit.deductions">+ Ajouter une ouverture</button>
+        <div class="res-grid">
+          <div class="res-box"><div class="k">Surface nette</div><div class="v">${fmt(r.surfNet)} m²</div></div>
+          <div class="res-box"><div class="k">Déductions</div><div class="v">-${fmt(r.surfDed)} m²</div></div>
+          <div class="res-box"><div class="k">Ciment (${state.settings.sacKg} kg)</div><div class="v">${r.sacs} sacs</div></div>
+          <div class="res-box"><div class="k">Sable tamisé</div><div class="v">${fmt(r.sable)} m³</div></div>
+        </div>
+        <div class="total-banner"><span class="lbl">Coût estimé Enduit</span><span class="val">${fmtAr(r.cost)}</span></div>
+      </div>`;
+  } else if (state.tab === "maconnerie") {
+    const r = calcMaconnerie(p.maconnerie);
+    main.innerHTML = `
+      <div class="card">
+        <h2>Maçonnerie (murs)</h2>
+        <div class="grid-3">
+          <div><label>Élément</label><select data-path="maconnerie.type">
+            <option value="brique" ${p.maconnerie.type==="brique"?"selected":""}>Brique cuite</option>
+            <option value="parpaing15" ${p.maconnerie.type==="parpaing15"?"selected":""}>Parpaing 15</option>
+            <option value="parpaing20" ${p.maconnerie.type==="parpaing20"?"selected":""}>Parpaing 20</option>
+            <option value="moellon" ${p.maconnerie.type==="moellon"?"selected":""}>Moellon (m³)</option>
+          </select></div>
+          <div><label>Nb poteaux</label><input data-path="maconnerie.nbPoteaux" value="${p.maconnerie.nbPoteaux}"></div>
+          <div><label>Larg. pot. (cm)</label><input data-path="maconnerie.largeurPoteauCm" value="${p.maconnerie.largeurPoteauCm}"></div>
+        </div>
+        <h3>Murs (Largeur × Hauteur)</h3>
+        ${p.maconnerie.murs.map((m,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>Mur ${i+1}</span><button class="btn-del" data-del="maconnerie.murs.${i}">×</button></div>
+            <div class="grid-2">
+              <div><label>Largeur (m)</label><input data-path="maconnerie.murs.${i}.l" value="${m.l}"></div>
+              <div><label>Hauteur (m)</label><input data-path="maconnerie.murs.${i}.h" value="${m.h}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="maconnerie.murs">+ Ajouter un mur</button>
+        <h3>Ouvertures à déduire (portes, fenêtres)</h3>
+        ${p.maconnerie.deductions.map((d,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>${d.label} ${i+1}</span><button class="btn-del" data-del="maconnerie.deductions.${i}">×</button></div>
+            <div class="grid-3">
+              <div><label>Nom</label><input data-path="maconnerie.deductions.${i}.label" value="${d.label}"></div>
+              <div><label>Largeur (m)</label><input data-path="maconnerie.deductions.${i}.l" value="${d.l}"></div>
+              <div><label>Hauteur (m)</label><input data-path="maconnerie.deductions.${i}.h" value="${d.h}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="maconnerie.deductions">+ Ajouter une ouverture</button>
+        <div class="res-grid">
+          <div class="res-box"><div class="k">Surface nette mur</div><div class="v">${fmt(r.surfNet)} m²</div></div>
+          <div class="res-box"><div class="k">Quantité (${p.maconnerie.type==="moellon"?"m³":"unités"})</div><div class="v">${r.unites}</div></div>
+          <div class="res-box"><div class="k">Ciment mortier</div><div class="v">${r.sacs} sacs</div></div>
+          <div class="res-box"><div class="k">Sable mortier</div><div class="v">${fmt(r.sable)} m³</div></div>
+        </div>
+        <div class="total-banner"><span class="lbl">Coût estimé Maçonnerie</span><span class="val">${fmtAr(r.cost)}</span></div>
+      </div>`;
+  } else if (state.tab === "beton_arme") {
+    const r = calcBetonArme(p.beton_arme);
+    main.innerHTML = `
+      <div class="card">
+        <h2>Béton armé <span class="badge">Poteaux / Poutres / Dalle étage</span></h2>
+        <div class="grid-2">
+          <div><label>Dosage (kg/m³)</label><input data-path="beton_arme.dosage" value="${p.beton_arme.dosage}"></div>
+          <div><label>Ratio acier (kg/m³)</label><input data-path="beton_arme.ratioAcier" value="${p.beton_arme.ratioAcier}"></div>
+        </div>
+        <h3>Éléments (Poteaux, Poutres, Linteaux, Dalle portée)</h3>
+        ${p.beton_arme.elements.map((el,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>${el.label}</span><button class="btn-del" data-del="beton_arme.elements.${i}">×</button></div>
+            <div class="grid-2" style="margin-bottom:4px;">
+              <div><label>Nom</label><input data-path="beton_arme.elements.${i}.label" value="${el.label}"></div>
+              <div><label>Quantité</label><input data-path="beton_arme.elements.${i}.qte" value="${el.qte}"></div>
+            </div>
+            <div class="grid-3">
+              <div><label>L (m)</label><input data-path="beton_arme.elements.${i}.l" value="${el.l}"></div>
+              <div><label>l (m)</label><input data-path="beton_arme.elements.${i}.w" value="${el.w}"></div>
+              <div><label>H/Ép (m)</label><input data-path="beton_arme.elements.${i}.h" value="${el.h}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="beton_arme.elements">+ Ajouter un élément</button>
+        <div class="res-grid">
+          <div class="res-box"><div class="k">Volume béton</div><div class="v">${fmt(r.vol)} m³</div></div>
+          <div class="res-box"><div class="k">Ciment (${state.settings.sacKg} kg)</div><div class="v">${r.sacs} sacs</div></div>
+          <div class="res-box"><div class="k">Sable / Gravillon</div><div class="v">${fmt(r.sable)} / ${fmt(r.gravillon)} m³</div></div>
+          <div class="res-box"><div class="k">Fer (≈ ${r.barres12m} barres 12m)</div><div class="v">${fmt(r.ferKg,1)} kg</div></div>
+        </div>
+        <div class="total-banner"><span class="lbl">Coût estimé Béton armé</span><span class="val">${fmtAr(r.cost)}</span></div>
+      </div>`;
+  } else if (state.tab === "toiture") {
+    const r = calcToiture(p.toiture);
+    main.innerHTML = `
+      <div class="card">
+        <h2>Toiture & Charpente</h2>
+        <div class="hint">Pour une maison en <b>L</b>, ajoutez 1 pan par rectangle.</div>
+        <div class="grid-3">
+          <div><label>Tôle</label><select data-path="toiture.type">
+            <option value="tole_bac" ${p.toiture.type==="tole_bac"?"selected":""}>Bac alu</option>
+            <option value="tole_ond" ${p.toiture.type==="tole_ond"?"selected":""}>Ondulée</option>
+          </select></div>
+          <div><label>Pente (°)</label><input data-path="toiture.penteDeg" value="${p.toiture.penteDeg}"></div>
+          <div><label>Débord (m)</label><input data-path="toiture.debord" value="${p.toiture.debord}"></div>
+        </div>
+        <h3>Pans de toiture (L × l au sol)</h3>
+        ${p.toiture.pans.map((z,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>Pan ${i+1}</span><button class="btn-del" data-del="toiture.pans.${i}">×</button></div>
+            <div class="grid-2">
+              <div><label>Longueur (m)</label><input data-path="toiture.pans.${i}.l" value="${z.l}"></div>
+              <div><label>Largeur (m)</label><input data-path="toiture.pans.${i}.w" value="${z.w}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="toiture.pans">+ Ajouter un pan (maison en L)</button>
+        <div class="res-grid">
+          <div class="res-box"><div class="k">Surface rampante</div><div class="v">${fmt(r.surf)} m²</div></div>
+          <div class="res-box"><div class="k">Tôles</div><div class="v">${r.toles} feuilles</div></div>
+          <div class="res-box"><div class="k">Faîtières / Pointes</div><div class="v">${r.faitieres} u / ${r.pointesKg} kg</div></div>
+          <div class="res-box"><div class="k">Chevrons (est.)</div><div class="v">${r.chevrons} barres</div></div>
+        </div>
+        <div class="total-banner"><span class="lbl">Coût estimé Toiture</span><span class="val">${fmtAr(r.cost)}</span></div>
+      </div>`;
+  } else if (state.tab === "peinture") {
+    const r = calcPeinture(p.peinture);
+    main.innerHTML = `
+      <div class="card">
+        <h2>Peinture</h2>
+        <div class="grid-2">
+          <div><label>Nb couches</label><input data-path="peinture.couches" value="${p.peinture.couches}"></div>
+          <div><label>Rendement (m²/L)</label><input data-path="peinture.rendement" value="${p.peinture.rendement}"></div>
+        </div>
+        <h3>Murs à peindre (L × H)</h3>
+        ${p.peinture.murs.map((m,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>Mur ${i+1}</span><button class="btn-del" data-del="peinture.murs.${i}">×</button></div>
+            <div class="grid-2">
+              <div><label>Largeur (m)</label><input data-path="peinture.murs.${i}.l" value="${m.l}"></div>
+              <div><label>Hauteur (m)</label><input data-path="peinture.murs.${i}.h" value="${m.h}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="peinture.murs">+ Ajouter un mur</button>
+        <h3>Ouvertures à exclure (portes, fenêtres)</h3>
+        ${p.peinture.deductions.map((d,i)=>`
+          <div class="row-item">
+            <div class="row-head"><span>${d.label} ${i+1}</span><button class="btn-del" data-del="peinture.deductions.${i}">×</button></div>
+            <div class="grid-3">
+              <div><label>Nom</label><input data-path="peinture.deductions.${i}.label" value="${d.label}"></div>
+              <div><label>Largeur (m)</label><input data-path="peinture.deductions.${i}.l" value="${d.l}"></div>
+              <div><label>Hauteur (m)</label><input data-path="peinture.deductions.${i}.h" value="${d.h}"></div>
+            </div>
+          </div>`).join("")}
+        <button class="btn-add" data-add="peinture.deductions">+ Ajouter une ouverture</button>
+        <div class="res-grid">
+          <div class="res-box"><div class="k">Surface nette</div><div class="v">${fmt(r.surfNet)} m²</div></div>
+          <div class="res-box"><div class="k">Déductions</div><div class="v">-${fmt(r.surfDed)} m²</div></div>
+          <div class="res-box"><div class="k">Peinture totale</div><div class="v">${fmt(r.litres,1)} L</div></div>
+          <div class="res-box"><div class="k">Équivalent seaux 10 L</div><div class="v">${r.seaux10} seaux</div></div>
+        </div>
+        <div class="total-banner"><span class="lbl">Coût estimé Peinture</span><span class="val">${fmtAr(r.cost)}</span></div>
+      </div>`;
+  }
+  bindZoneInputs(main);
+}
+
+function renderRecap(main) {
+  const p = cur();
+  const rD = calcDallage(p.dallage);
+  const rC = calcCarrelage(p.carrelage);
+  const rE = calcEnduit(p.enduit);
+  const rM = calcMaconnerie(p.maconnerie);
+  const rB = calcBetonArme(p.beton_arme);
+  const rT = calcToiture(p.toiture);
+  const rP = calcPeinture(p.peinture);
+
+  const totalSacs = rD.sacs + rC.sacs + rE.sacs + rM.sacs + rB.sacs;
+  const totalSable = rD.sable + rC.sable + rE.sable + rM.sable + rB.sable;
+  const totalGrav = rD.gravillon + rB.gravillon;
+  const totalMat = rD.cost + rC.cost + rE.cost + rM.cost + rB.cost + rT.cost + rP.cost;
+  const mo = totalMat * ((state.settings.moPct || 0) / 100);
+
+  main.innerHTML = `
+    <div class="card">
+      <h2>Récapitulatif Global — ${p.name}</h2>
+      <table>
+        <thead><tr><th>Lot</th><th class="num">Sous-total</th></tr></thead>
+        <tbody>
+          <tr><td>Dallage</td><td class="num">${fmtAr(rD.cost)}</td></tr>
+          <tr><td>Carrelage</td><td class="num">${fmtAr(rC.cost)}</td></tr>
+          <tr><td>Enduit / Lalotra</td><td class="num">${fmtAr(rE.cost)}</td></tr>
+          <tr><td>Maçonnerie</td><td class="num">${fmtAr(rM.cost)}</td></tr>
+          <tr><td>Béton armé</td><td class="num">${fmtAr(rB.cost)}</td></tr>
+          <tr><td>Toiture</td><td class="num">${fmtAr(rT.cost)}</td></tr>
+          <tr><td>Peinture</td><td class="num">${fmtAr(rP.cost)}</td></tr>
+          <tr><th>Total Matériaux</th><th class="num">${fmtAr(totalMat)}</th></tr>
+          <tr><td>Main-d'œuvre (${state.settings.moPct}%)</td><td class="num">${fmtAr(mo)}</td></tr>
+        </tbody>
+      </table>
+      <div class="total-banner"><span class="lbl">TOTAL GLOBAL</span><span class="val">${fmtAr(totalMat + mo)}</span></div>
+    </div>
+    <div class="card">
+      <h2>Commande Quincaillerie (cumul)</h2>
+      <div class="res-grid">
+        <div class="res-box"><div class="k">Total Ciment (${state.settings.sacKg} kg)</div><div class="v">${totalSacs} sacs</div></div>
+        <div class="res-box"><div class="k">Total Sable</div><div class="v">${fmt(totalSable)} m³</div></div>
+        <div class="res-box"><div class="k">Total Gravillon</div><div class="v">${fmt(totalGrav)} m³</div></div>
+        <div class="res-box"><div class="k">Fer à béton</div><div class="v">${fmt(rB.ferKg,1)} kg</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <button class="btn-primary" id="btnCSV">Exporter CSV</button>
+        <button class="icon-btn" onclick="window.print()">Imprimer / PDF</button>
+      </div>
+    </div>`;
+  document.getElementById("btnCSV").onclick = () => {
+    const rows = [
+      ["Lot","Montant_Ar"],
+      ["Dallage", Math.round(rD.cost)],
+      ["Carrelage", Math.round(rC.cost)],
+      ["Enduit_Lalotra", Math.round(rE.cost)],
+      ["Maconnerie", Math.round(rM.cost)],
+      ["Beton_Arme", Math.round(rB.cost)],
+      ["Toiture", Math.round(rT.cost)],
+      ["Peinture", Math.round(rP.cost)],
+      ["Main_Oeuvre", Math.round(mo)],
+      ["TOTAL_GLOBAL", Math.round(totalMat + mo)]
+    ];
+    const csv = rows.map(r => r.join(";")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `devis_${p.name.replace(/\s+/g,"_")}.csv`;
+    a.click();
+    showToast("CSV exporté");
+  };
+}
+
+function renderPrices(main) {
+  main.innerHTML = `
+    <div class="card">
+      <h2>Prix unitaires (Ar / MGA)</h2>
+      <div class="hint">Modifiez les prix : tous les onglets sont recalculés automatiquement.</div>
+      ${Object.keys(PRICE_LABELS).map(k => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <label style="margin:0;flex:1;">${PRICE_LABELS[k]}</label>
+          <input style="width:120px;text-align:right;" data-price="${k}" value="${state.prices[k]}">
+        </div>`).join("")}
+    </div>`;
+  main.querySelectorAll("[data-price]").forEach(el => {
+    el.onchange = () => { state.prices[el.dataset.price] = evalNum(el.value); save(); showToast("Prix enregistré"); };
+  });
+}
+
+function renderSettings(main) {
+  main.innerHTML = `
+    <div class="card">
+      <h2>Réglages</h2>
+      <div style="margin-bottom:10px;">
+        <label>Poids d'un sac de ciment (kg)</label>
+        <input id="setSac" value="${state.settings.sacKg}">
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Marge de sécurité / pertes (%)</label>
+        <input id="setMargin" value="${state.settings.marginPct}">
+      </div>
+      <div style="margin-bottom:10px;">
+        <label>Main-d'œuvre estimée (%)</label>
+        <input id="setMO" value="${state.settings.moPct}">
+      </div>
+      <button class="btn-primary" id="btnSaveSet">Enregistrer</button>
+    </div>`;
+  document.getElementById("btnSaveSet").onclick = () => {
+    state.settings.sacKg = evalNum(document.getElementById("setSac").value) || 50;
+    state.settings.marginPct = evalNum(document.getElementById("setMargin").value);
+    state.settings.moPct = evalNum(document.getElementById("setMO").value);
+    save(); showToast("Réglages enregistrés"); render();
+  };
+}
+
+function render() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnMargin").textContent = `+${state.settings.marginPct}%`;
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  renderProjects();
+  renderTabs();
+  const main = document.getElementById("appMain");
+  if (state.view === "calc") renderCalc(main);
+  if (state.view === "recap") renderRecap(main);
+  if (state.view === "prices") renderPrices(main);
+  if (state.view === "settings") renderSettings(main);
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+}
+
+document.querySelectorAll(".nav-btn").forEach(b => {
+  b.onclick = () => { state.view = b.dataset.view; save(); render(); };
+});
+const btnTheme = document.getElementById("btnTheme");
+if (btnTheme) {
+  btnTheme.onclick = () => {
+    state.theme = state.theme === "dark" ? "light" : "dark"; save(); render();
+  };
+}
+const btnMargin = document.getElementById("btnMargin");
+if (btnMargin) {
+  btnMargin.onclick = () => {
+    state.settings.marginPct = state.settings.marginPct === 10 ? 5 : state.settings.marginPct === 5 ? 0 : 10;
+    save(); showToast(`Marge : +${state.settings.marginPct}%`); render();
+  };
+}
+const btnNewProj = document.getElementById("btnNewProj");
+if (btnNewProj) {
+  btnNewProj.onclick = () => {
+    const idx = state.projects.length + 1;
+    const defaults = ["Étage", "Clôture", "Annexe", "Garage"];
+    const name = defaults[(idx - 2) % defaults.length] || `Zone ${idx}`;
+    state.projects.push(newProjectData(`${name} ${idx}`));
+    state.activeProjectIdx = state.projects.length - 1;
+    save(); showToast("Nouveau projet ajouté"); render();
+  };
+}
+const btnDelProj = document.getElementById("btnDelProj");
+if (btnDelProj) {
+  btnDelProj.onclick = () => {
+    if (state.projects.length <= 1) { showToast("Gardez au moins 1 projet."); return; }
+    state.projects.splice(state.activeProjectIdx, 1);
+    state.activeProjectIdx = 0;
+    save(); showToast("Projet supprimé"); render();
+  };
+}
+
+render();
+</script>
+</body>
+</html>
