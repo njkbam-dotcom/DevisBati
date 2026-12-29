@@ -470,7 +470,7 @@ function newProjectData(name = "Maison RDC") {
   return {
     name,
     dallage: {
-      dosage: 300, epaisseur: 10,
+      dosage: 300, epaisseur: 10, treillis: false, ratioAcier: 25,
       zones: [{ l: 6, w: 4 }, { l: 0, w: 0 }]
     },
     carrelage: {
@@ -560,8 +560,9 @@ function calcDallage(d) {
   const sable = vol * 0.45;
   const gravillon = vol * 0.85;
   const eau = vol * 180;
-  const cost = sacs * state.prices.ciment + sable * state.prices.sable + gravillon * state.prices.gravillon;
-  return { surf, vol, sacs, sable, gravillon, eau, cost };
+  const ferKg = d.treillis ? vol * evalNum(d.ratioAcier || 25) : 0;
+  const cost = sacs * state.prices.ciment + sable * state.prices.sable + gravillon * state.prices.gravillon + ferKg * state.prices.fer_kg;
+  return { surf, vol, sacs, sable, gravillon, eau, ferKg, cost };
 }
 
 function calcCarrelage(c) {
@@ -776,7 +777,6 @@ function renderCalc(main) {
     main.innerHTML = `
       <div class="card">
         <h2>Dallage (sol / terre-plein) <span class="badge">Béton au sol</span></h2>
-        <div class="hint">Pour une pièce en <b>L</b>, découpez-la en 2 rectangles. Astuce : <code>=4+1.5</code>.</div>
         <div class="grid-2">
           <div><label>Épaisseur (cm)</label><input data-path="dallage.epaisseur" value="${p.dallage.epaisseur}"></div>
           <div><label>Dosage (kg/m³)</label><select data-path="dallage.dosage">
@@ -785,7 +785,14 @@ function renderCalc(main) {
             <option value="350" ${p.dallage.dosage==350?"selected":""}>350 kg/m³</option>
           </select></div>
         </div>
-        <h3>Zones / Rectangles (forme en L)</h3>
+        <div class="row-item" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <label style="margin:0;display:flex;align-items:center;gap:6px;color:var(--text);">
+            <input type="checkbox" style="width:auto;" data-path="dallage.treillis" ${p.dallage.treillis?"checked":""}>
+            Ajouter fer / treillis
+          </label>
+          ${p.dallage.treillis ? `<div style="display:flex;align-items:center;gap:4px;"><input style="width:68px;padding:4px 6px;" data-path="dallage.ratioAcier" value="${p.dallage.ratioAcier || 25}"><span style="font-size:11px;color:var(--muted);">kg/m³</span></div>` : ""}
+        </div>
+        <h3>Zones / Rectangles</h3>
         ${p.dallage.zones.map((z,i)=>`
           <div class="row-item">
             <div class="row-head"><span>Zone ${i+1}</span><button class="btn-del" data-del="dallage.zones.${i}">×</button></div>
@@ -799,7 +806,9 @@ function renderCalc(main) {
           <div class="res-box"><div class="k">Surface totale</div><div class="v">${fmt(r.surf)} m²</div></div>
           <div class="res-box"><div class="k">Volume (+${state.settings.marginPct}%)</div><div class="v">${fmt(r.vol)} m³</div></div>
           <div class="res-box"><div class="k">Ciment (${state.settings.sacKg} kg)</div><div class="v">${r.sacs} sacs</div></div>
-          <div class="res-box"><div class="k">Sable / Gravillon</div><div class="v">${fmt(r.sable)} / ${fmt(r.gravillon)} m³</div></div>
+          <div class="res-box"><div class="k">Sable</div><div class="v">${fmt(r.sable)} m³</div></div>
+          <div class="res-box"><div class="k">Gravillon</div><div class="v">${fmt(r.gravillon)} m³</div></div>
+          ${p.dallage.treillis ? `<div class="res-box"><div class="k">Fer / treillis</div><div class="v">${fmt(r.ferKg,1)} kg</div></div>` : ""}
         </div>
         <div class="total-banner"><span class="lbl">Coût estimé Dallage</span><span class="val">${fmtAr(r.cost)}</span></div>
       </div>`;
@@ -809,13 +818,13 @@ function renderCalc(main) {
       <div class="card">
         <h2>Carrelage (pose + chape)</h2>
         <div class="grid-3">
-          <div><label>Format</label><select data-path="carrelage.format">
-            ${["30x30","40x40","60x60","80x80","60x120"].map(f=>`<option value="${f}" ${p.carrelage.format===f?"selected":""}>${f} cm</option>`).join("")}
+          <div><label>Format</label><select data-path="carrelage.format" style="font-size:12px;">
+            ${["30x30","40x40","60x60","80x80","60x120"].map(f=>`<option value="${f}" ${p.carrelage.format===f?"selected":""}>${f}</option>`).join("")}
           </select></div>
           <div><label>Chape (cm)</label><input data-path="carrelage.chapeCm" value="${p.carrelage.chapeCm}"></div>
           <div><label>Casse (%)</label><input data-path="carrelage.cassePct" value="${p.carrelage.cassePct}"></div>
         </div>
-        <h3>Zones / Pièces (forme en L)</h3>
+        <h3>Zones / Pièces</h3>
         ${p.carrelage.zones.map((z,i)=>`
           <div class="row-item">
             <div class="row-head"><span>Zone ${i+1}</span><button class="btn-del" data-del="carrelage.zones.${i}">×</button></div>
@@ -829,7 +838,8 @@ function renderCalc(main) {
           <div class="res-box"><div class="k">Surface nette / casse</div><div class="v">${fmt(r.surf)} / ${fmt(r.surfCasse)} m²</div></div>
           <div class="res-box"><div class="k">Carreaux (${p.carrelage.format})</div><div class="v">${r.nbCarreaux} unités</div></div>
           <div class="res-box"><div class="k">Ciment chape</div><div class="v">${r.sacs} sacs</div></div>
-          <div class="res-box"><div class="k">Sable / Colle 25 kg</div><div class="v">${fmt(r.sable)} m³ / ${r.colle} sacs</div></div>
+          <div class="res-box"><div class="k">Sable</div><div class="v">${fmt(r.sable)} m³</div></div>
+          <div class="res-box"><div class="k">Colle carrelage (25 kg)</div><div class="v">${r.colle} sacs</div></div>
         </div>
         <div class="total-banner"><span class="lbl">Coût estimé Carrelage</span><span class="val">${fmtAr(r.cost)}</span></div>
       </div>`;
